@@ -1,0 +1,82 @@
+@import './theme.css';
+@import './animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-warmwhite text-elegantdark font-sans antialiased;
+  overflow-x: hidden;
+}
+
+.dark body {
+  @apply bg-elegantdark text-blush-light;
+}
+
+::selection {
+  @apply bg-rosegold/30 text-elegantdark;
+}
+.dark ::selection {
+  @apply bg-rosegold/40 text-white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-blush;
+}
+.dark ::-webkit-scrollbar-track {
+  @apply bg-[#2a2124];
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-rosegold/60 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-rosegold;
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-rosegold px-8 py-4 font-sans text-sm font-medium tracking-widest2 text-white uppercase transition-all duration-300 hover:bg-rosegold-dark hover:shadow-lg hover:shadow-rosegold/30 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-rosegold/50 px-8 py-4 font-sans text-sm font-medium tracking-widest2 text-rosegold uppercase transition-all duration-300 hover:bg-rosegold hover:text-white hover:border-rosegold;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-8 py-4 font-sans text-sm font-medium tracking-widest2 text-white uppercase transition-all duration-300 hover:bg-white hover:text-elegantdark hover:border-white;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-medium uppercase tracking-widest2 text-rosegold;
+  }
+
+  .section-heading {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-tight;
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-xl shadow-elegantdark/5;
+  }
+  .dark .glass-card {
+    @apply bg-[#2a2124]/70 border-white/10 shadow-black/30;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-elegantdark/15 bg-white px-5 py-3.5 font-sans text-sm text-elegantdark placeholder:text-mutedgrey/70 transition-all duration-300 focus:border-rosegold focus:outline-none focus:ring-2 focus:ring-rosegold/20;
+  }
+  .dark .input-field {
+    @apply border-white/10 bg-[#2a2124] text-blush-light placeholder:text-mutedgrey/60;
+  }
+}
